@@ -1,15 +1,36 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+// Main.java
+import Services.UserService;
+import model.User;
+import repositories.ListUserRepository;
+import repositories.UserRepository;
+
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        // 1. Ensamblaje de dependencias (Manual Wiring)
+        UserRepository userRepository = new ListUserRepository();
+        UserService userService = new UserService(userRepository);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        // 2. Interacción con el usuario (Capa de Presentación)
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("=== SISTEMA DE REGISTRO DE USUARIOS ===");
+
+        System.out.print("Nombre: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
+
+        System.out.print("Edad: ");
+        int age = scanner.nextInt();
+
+        try {
+            User registeredUser = userService.registerUser(name, email, age);
+            System.out.println("\n✅ Usuario creado con exito!");
+            System.out.println("ID: " + registeredUser.getId() + " | Nombre: " + registeredUser.getName());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("\n❌ Error de negocio: " + e.getMessage());
         }
     }
 }
